@@ -3,10 +3,37 @@ import gradio as gr
 import requests
 import inspect
 import pandas as pd
+from smolagents import CodeAgent, InferenceClientModel, Tool
+from markdownify import markdownify
+from bs4 import BeautifulSoup
 
 # (Keep Constants as is)
 # --- Constants ---
 DEFAULT_API_URL = "https://agents-course-unit4-scoring.hf.space"
+
+# Webpage Search Tool for the agent to search the web and read pages.
+class VisitWebpageTool(Tool):
+    name = 'visit_webpage'
+    description = "Visits a webpage and returns its text content."
+    inputs = {
+        "url": {
+            "type": "string",
+            "description": "The URL of the webpage to visit.",
+        }
+    }
+    output_type = "string"
+
+    def forward(self, url: str) -> str:
+        try:
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()
+            # Clean the HTML and convert in to markdown for efficient LLM usage.
+            soup = BeautifulSoup(response.text, "html.parser")
+            markdown_content = markdownify(str(soup))
+            return markdown_content[:5000]
+        except Exception as e:
+            return f"Error visiting {url}: {str(e)}"
+            
 
 # --- Basic Agent Definition ---
 # ----- THIS IS WERE YOU CAN BUILD WHAT YOU WANT ------

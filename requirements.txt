@@ -1,2 +1,6 @@
-gradio
 requests
+gradio[oauth]
+smolagents
+duckduckgo-search
+markdownify
+beautifulsoup4
