@@ -3,7 +3,7 @@ import gradio as gr
 import requests
 import inspect
 import pandas as pd
-from smolagents import CodeAgent, InferenceClientModel, Tool, DuckDuckGoSearchTool
+from smolagents import CodeAgent, TransformersModel, Tool, DuckDuckGoSearchTool
 from markdownify import markdownify
 from bs4 import BeautifulSoup
 
@@ -42,7 +42,10 @@ class BasicAgent:
         print("BasicAgent initialized.")
         self.agent = CodeAgent(
             tools=[VisitWebpageTool(), DuckDuckGoSearchTool()], 
-            model=InferenceClientModel(model_id="meta-llama/Llama-3.2-3B-Instruct"),
+            model=TransformersModel(
+                model_id="HuggingFaceTB/SmolLM2-135M",
+                max_tokens=512
+            ),
             add_base_tools=True
         )
     def __call__(self, question: str) -> str:
