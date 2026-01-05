@@ -1,6 +1,6 @@
 requests
 gradio[oauth]
-smolagents
+smolagents[transformers]
 ddgs
 markdownify
 beautifulsoup4
