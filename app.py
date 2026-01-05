@@ -3,7 +3,7 @@ import gradio as gr
 import requests
 import inspect
 import pandas as pd
-from smolagents import CodeAgent, InferenceClientModel, Tool
+from smolagents import CodeAgent, InferenceClientModel, Tool, DuckDuckGoSearchTool
 from markdownify import markdownify
 from bs4 import BeautifulSoup
 
@@ -40,11 +40,13 @@ class VisitWebpageTool(Tool):
 class BasicAgent:
     def __init__(self):
         print("BasicAgent initialized.")
+        self.agent = CodeAgent(
+            tools=[VisitWebpageTool(), DuckDuckGoSearchTool()], 
+            model=InferenceClientModel(model_id="meta-llama/Llama-3.2-3B-Instruct"),
+            add_base_tools=True
+        )
     def __call__(self, question: str) -> str:
-        print(f"Agent received question (first 50 chars): {question[:50]}...")
-        fixed_answer = "This is a default answer."
-        print(f"Agent returning fixed answer: {fixed_answer}")
-        return fixed_answer
+        return self.agent.run(question)
 
 def run_and_submit_all( profile: gr.OAuthProfile | None):
     """
