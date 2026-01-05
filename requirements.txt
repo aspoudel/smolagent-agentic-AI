@@ -1,7 +1,7 @@
 requests
 gradio[oauth]
 smolagents
-duckduckgo-search
+ddgs
 markdownify
 beautifulsoup4
 pandas
